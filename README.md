@@ -41,3 +41,7 @@ const hover = await attachHover(mascot, {target: slot, preset: 's'});
 ```
 
 S = 96 px (existing idle S); M = 160 px (new hover size based on V1 idle); L = 256 px (original V1 idle). Lab export generates 72 frames at 24 FPS from original frame zero in two 6x6 WebP pages per size, plus JSON. Entry 12, hold 48, exit 12. The interactive patch renders frames from the current idle pose instead of loading the fixed-pose exported atlas; this avoids switching between different poses. The export is a browser-generated build, not a precommitted binary asset. Keep the existing production idle integration intact until hover has been visually accepted.
+
+## Layers V3 — isolated experiment
+
+[Open Layers Lab](https://hoseantonio85-art.github.io/norm-mascot/layers.html) · [V3 module](lib/norm-layered-v3.js). Side-by-side V2/V3 comparison at S/M/L; independent SVG eyes, blink, gaze and cheek glow; hover joy; optional experimental right-hand wave; clean-body inspection and WebP/JSON export. Uses the original V1 blink frame as a one-time reconstructed master, builds body-only atlases in the browser, and keeps face registration tied to each body pose. S/L retain the established cell sizes; M is a candidate. The original idle/hover assets and modules are unchanged. V3 is lab-only, not integrated in chat or approved for frontend handoff. Browser playback/visual QA and exported asset weight remain to be verified.
