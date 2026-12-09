@@ -1,0 +1,26 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Norm · Hover Lab V2</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f8;color:#202b29;font:15px/1.5 system-ui,sans-serif}main{max-width:980px;margin:0 auto;padding:56px 24px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#17665b;text-decoration:none}h1{font-size:32px;letter-spacing:-.04em;margin:12px 0 6px}p{color:#64736e;margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid #e1e7e4;border-radius:20px;padding:20px;min-width:0}.stage{height:240px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#fafbfa}.stage.dark{background:#202a2c}.label{display:flex;align-items:center;justify-content:space-between;font-weight:650;margin-bottom:8px}.hint{font-size:12px;color:#78837f}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}button{border:1px solid #dce5e1;border-radius:9px;padding:8px 12px;background:white;color:#243b35;font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:hover:not(:disabled){background:#e8f4ef}.status{margin-top:12px;font-size:12px;color:#64736e;min-height:18px}.files{display:flex;flex-direction:column;gap:4px;font-size:13px;margin-top:8px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.note{font-size:13px;margin-top:24px}@media(max-width:720px){main{padding:24px 16px}.grid{grid-template-columns:1fr}.stage{height:180px}}
+</style></head><body><main><header><a href="./playground.html">← Norm UI Playground</a><span class="hint">Экспериментальная версия · Hover V2</span></header><h1>Норм радуется вниманию</h1><p>Оригинальный корпус. Глаза уголками, мягкий румянец и довольное микро-потрясывание. Наведи курсор или нажми «Показать».</p><div class="toolbar"><button id="theme">Тёмный фон</button><button id="all" disabled>Показать все</button><a href="https://hoseantonio85-art.github.io/chat-ui/to-be/?v=9">TO-BE V9 ↗</a></div>
+<div class="grid" id="grid"></div><p class="note">S: исходный пресет 96 px; M: новый размер 160 px на базе V1; L: 256 px. Экспорт: 72 кадра, 24 FPS, два прозрачных WebP-атласа и JSON. В прототипе кадры рассчитываются из текущей позы, чтобы вход и выход не перескакивали между позами. Предпочтение reduced motion соблюдается.</p></main>
+<script type="module">
+import './lib/norm-mascot.js?v=s1';
+import {attachHover,buildHoverAtlas} from './lib/norm-hover.js?v=2';
+const entries=[{p:'s',size:53,label:'40 px оптически',cell:96},{p:'m',size:100,label:'~75 px оптически',cell:160},{p:'l',size:200,label:'~150 px оптически',cell:256}],controllers=[];
+for(const e of entries){
+ const article=document.createElement('article');article.className='card';article.innerHTML='<div class="label"><span>'+e.p.toUpperCase()+'</span><span class="hint">'+e.cell+' × '+e.cell+'</span></div><div class="stage"></div><div class="hint" style="margin-top:8px">'+e.label+'</div><div class="actions"><button class="preview" disabled>Показать</button><button class="export" disabled>Экспорт спрайта</button></div><div class="status" role="status">Загрузка…</div><div class="files"></div>';
+ document.getElementById('grid').append(article);
+ const stage=article.querySelector('.stage'),status=article.querySelector('.status'),preview=article.querySelector('.preview'),exp=article.querySelector('.export'),files=article.querySelector('.files'),m=document.createElement('norm-mascot');
+ m.setAttribute('preset',e.p==='s'?'s':'l');m.setAttribute('size',e.size);m.setAttribute('loop','pingpong');
+ m.addEventListener('mascot-error',()=>{status.textContent='Не удалось загрузить исходный атлас.'},{once:true});
+ m.addEventListener('mascot-ready',async()=>{
+  try{const c=await attachHover(m,{preset:e.p,target:m});controllers.push(c);status.textContent='Готово · наведи на Норма';preview.disabled=exp.disabled=false;document.getElementById('all').disabled=false;
+   let timer;const play=()=>{clearTimeout(timer);c.preview();timer=setTimeout(()=>c.stop(),1900)};c.demo=play;preview.onclick=play;
+   exp.onclick=async()=>{exp.disabled=true;status.textContent='Сборка атласов…';try{for(const a of files.querySelectorAll('a'))URL.revokeObjectURL(a.href);files.replaceChildren();const r=await buildHoverAtlas(e.p);
+    const add=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.textContent=name+' · '+Math.ceil(blob.size/1024)+' КБ';files.append(a)};
+    r.pages.forEach((b,i)=>add(b,r.manifest.pages[i].file));add(new Blob([JSON.stringify(r.manifest,null,2)],{type:'application/json'}),'hover-'+e.p+'.json');status.textContent='Атласы готовы к сохранению.'}catch(err){status.textContent=String(err)}finally{exp.disabled=false}};
+  }catch(err){status.textContent='Hover недоступен: '+err.message}
+ },{once:true});stage.append(m);
+}
+document.getElementById('theme').onclick=e=>{const stages=[...document.querySelectorAll('.stage')];const dark=stages[0].classList.toggle('dark');stages.slice(1).forEach(s=>s.classList.toggle('dark',dark));e.target.textContent=dark?'Светлый фон':'Тёмный фон'};
+document.getElementById('all').onclick=()=>controllers.forEach(c=>c.demo?.());
+</script></body></html>
