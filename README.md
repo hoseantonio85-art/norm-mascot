@@ -1,5 +1,7 @@
 # Norm Studio
 
+**Canonical technical reference:** [Animation contract — identity, sizes, alignment, states and compatibility](ANIMATION_CONTRACT.md). Read it before creating or integrating any new animation.
+
 V1 — экспериментальный покадровый маскот: 144 кадра, 24 FPS, 6 секунд, три оригинальных lossless WebP-атласа.
 
 - `index.html` — лаборатория с масштабами 64/150/400 px, паузой, скоростью, покадровым просмотром и темой.
