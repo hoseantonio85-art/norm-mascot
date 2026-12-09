@@ -41,6 +41,10 @@ S calibration is defined by the manifest: nominal optical dimension 72 px inside
 
 V4 is the user-accepted visual baseline for the next experiment. Preserve its original body trajectory and timing; test face-only transitions first (joy, curiosity/surprise, concern are candidate expressions, not yet accepted). Other body animations and gestures follow after expression review. Keep chat integration and the delivered idle package unchanged; visual acceptance of V4 is not production approval. Technical QA remains open.
 
+## V5 emotion experiment (candidate)
+
+[Emotion Lab](https://hoseantonio85-art.github.io/norm-mascot/emotions-v5.html) / [module](lib/norm-emotions-v5.js) reuses the V4 body frames and their face anchors. Candidate expressions: idle, joy (chevrons and rose cheeks), surprise (round eyes), concern (inward-tilted eyes). Interpolate compatible SVG path coordinates, stroke width and cheek opacity from the currently displayed expression; never restart the body clock when switching. No extra body motion in this face-only comparison. Manual and automatic sequences, slowed transitions, three sizes, reduced-motion handling. V5 has not been visually accepted or independently browser-tested. Other animations follow after emotion review; do not integrate into chat yet.
+
 ## Change workflow
 
 Read this contract, the current manifests and component source before changing any animation. Update this contract and relevant manifests when a preset/state/API changes; verify frame size, transparency, alignment, transitions, reduced motion and playback at real UI sizes. Only after visual QA and explicit acceptance mark a candidate stable or hand off a patch. Link to the authoritative implementation from the consuming prototype and product decision log rather than duplicating technical specifications. Historical prototypes and renders are references, not competing sources of truth.
