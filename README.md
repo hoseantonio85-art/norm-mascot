@@ -24,3 +24,18 @@ Attributes: `size` (16–400 px), `speed` (0.25–3), `paused` (boolean). Method
 ## S preset — small UI mascot
 
 `<norm-mascot preset="s" size="53"></norm-mascot>` displays the 96px sprite in a 53px frame (40px optical silhouette). Set preset before mounting. Default remains L (V1). S defaults to ping-pong; 72 sampled frames, 18 FPS, 7.89s round trip, WebP quality 95, 225,578 bytes in two atlases, alpha preserved. See [standalone S preview](https://hoseantonio85-art.github.io/norm-mascot/small.html). Rebuild using `python scripts/build-small.py` with Pillow 11.3.0. All original V1 assets remain unchanged.
+
+## Hover V2 — opt-in experiment
+
+[Hover Lab (S/M/L)](https://hoseantonio85-art.github.io/norm-mascot/hover.html) · [TO-BE V9](https://hoseantonio85-art.github.io/chat-ui/to-be/?v=9)
+
+The original idle module and original V1/S WebP atlases are unchanged. `lib/norm-hover.js` is an optional layer that uses the actual current raster pose, locally interpolates the original eye pixels, draws the white chevrons and rose cheek glow, and adds a small delighted shimmy. Pointer exit eases back to the exact frozen idle frame before resuming idle. Touch and reduced motion do not trigger automatic hover. Hover uses mouse input only; the Lab has explicit preview buttons.
+
+```js
+import {attachHover} from './lib/norm-hover.js';
+// Call after mascot-ready. Use a fixed hover target to avoid geometry-induced enter/leave.
+const hover = await attachHover(mascot, {target: slot, preset: 's'});
+// hover.dispose() when removing the mascot.
+```
+
+S = 96 px (existing idle S); M = 160 px (new hover size based on V1 idle); L = 256 px (original V1 idle). Lab export generates 72 frames at 24 FPS from original frame zero in two 6x6 WebP pages per size, plus JSON. Entry 12, hold 48, exit 12. The interactive patch renders frames from the current idle pose instead of loading the fixed-pose exported atlas; this avoids switching between different poses. The export is a browser-generated build, not a precommitted binary asset. Keep the existing production idle integration intact until hover has been visually accepted.
