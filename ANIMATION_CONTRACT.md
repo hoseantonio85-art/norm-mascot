@@ -26,6 +26,11 @@ S calibration is defined by the manifest: nominal optical dimension 72 px inside
 - Thinking and further reactions are future states, not implemented. Proposed priority: thinking over hover.
 - Keep experimental changes opt-in until accepted; do not silently replace the delivered idle integration.
 
+## V3 layered experiment (not a stable release)
+
+- [Layers Lab](https://hoseantonio85-art.github.io/norm-mascot/layers.html) / [module](lib/norm-layered-v3.js) compare V2 and V3 in S/M/L. Derive a single body-only master from an original near-closed-eye V1 frame; restore the small eye regions once, with original alpha and all other RGB pixels preserved. This is a reconstructed master, not original unoccluded artwork. Body-only atlases use registered bob/roll poses from the same master. Independent SVG eyes, blink, gaze and cheek glow follow the matching pose; hover micro-motion applies to the shared parent. V3 idle trajectory is experimental rather than an exact copy of V1. Body master, WebP atlas and JSON export are browser-generated; no generated binary V3 assets are checked in yet.
+- Optional translucent arm/wave is a distinct SVG prototype, disabled by default; it is not part of the canonical body silhouette. New arm geometry and gestures require review. Existing S and L cell dimensions are unchanged; M stays a candidate. V3 is confined to Norm Studio; do not integrate into chat or replace the delivered frontend package until the user accepts it. Visual/browser QA, performance and export sizes remain open.
+
 ## Change workflow
 
 Read this contract, the current manifests and component source before changing any animation. Update this contract and relevant manifests when a preset/state/API changes; verify frame size, transparency, alignment, transitions, reduced motion and playback at real UI sizes. Only after visual QA and explicit acceptance mark a candidate stable or hand off a patch. Link to the authoritative implementation from the consuming prototype and product decision log rather than duplicating technical specifications. Historical prototypes and renders are references, not competing sources of truth.
