@@ -57,3 +57,7 @@ S = 96 px (existing idle S); M = 160 px (new hover size based on V1 idle); L = 2
 ## Emotions V5.1 — glow and Magic
 
 [Open V5.1](https://hoseantonio85-art.github.io/norm-mascot/emotions-v5.1.html) · [module](lib/norm-emotions-v5.1.js). Compare original joy with two enlarged native-glow variants, and a one-shot Magic reaction with four-point star eyes and five rising, fading stars. Manual/automatic preview, S/M/L, slow transitions, light/dark. V4 body assets and V5 remain untouched. Candidate for visual QA; no chat integration.
+
+## Emotions V5.2 — selected joy and looping reactions
+
+[Open V5.2](https://hoseantonio85-art.github.io/norm-mascot/emotions-v5.2.html) · [module](lib/norm-emotions-v5.2.js). Mint joy is retained; obsolete blush alternatives removed from V5.2. Magic loops, and a new heart-eye emotion emits repeated radial bursts with fewer/smaller particles below. Original V4 motion and all previous labs remain intact. Candidate for visual review; no chat integration.
