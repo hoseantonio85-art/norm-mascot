@@ -69,3 +69,7 @@ S = 96 px (existing idle S); M = 160 px (new hover size based on V1 idle); L = 2
 [Open latest playground](https://hoseantonio85-art.github.io/norm-mascot/emotions-v5.3.html) · [compare S/M/L](https://hoseantonio85-art.github.io/norm-mascot/emotions-v5.3-compare.html) · [module](lib/norm-emotions-v5.3.js). Adds closed relaxed eyelids, a gentle light-breathing cycle and rising Z glyphs. Existing V5.2 reactions and all raster assets are retained. Lab-only candidate; browser/visual review pending.
 
 V5.3 also includes **Smile**: a separate growing white smile arc with neutral eyes and smoother, slightly wider eye spacing for Hearts/Magic and Joy/Smile. See the current lab.
+
+## Frontend reactions v1.0
+
+[Integration guide](FRONTEND_REACTIONS.md) · [entry module](lib/norm-reactions.js). Native ESM controller for hover, active thinking, positive feedback and inactivity. Opt-in with background atlas preparation and original idle fallback. Integration candidate, not a production performance sign-off.

@@ -65,6 +65,10 @@ The two upper Magic particles now spawn farther outside the glass edge, use more
 
 Add `smile` as a separate persistent expression using the neutral eye pose and an independently registered white smile arc, growing in width/depth/stroke over 550 ms and shrinking on exit. Eye centers follow the original face registration; total gap grows by 2/3/4 CSS px in S/M/L preview for Hearts and Magic, and by 1/1.5/2 px for mint joy and Smile, smoothly blended across states along the registered face roll. Other states, body assets, frame sequence, particles and timing unchanged. Reduced motion and paused preview show the final expression immediately. Updated both V5.3 pages in place, with cache-busted module import. Visual acceptance pending.
 
+## Frontend reaction controller v1.0 (2026-12-10, integration candidate)
+
+[Integration contract](FRONTEND_REACTIONS.md) / [entry module](lib/norm-reactions.js). Reuse V5.3 expressions and V4 frames with a background worker; legacy idle remains backward compatible. Automatic states: idle, mouse hover mint joy, active thinking Magic, positive like Hearts for two cycles (4.7 s), sleep after 30 s inactivity. Thinking > love > sleep > hover > idle. Existing experimental lab URLs stay unchanged. Initial preparation uses full V1 atlas and CORS-safe worker; lightweight S idle fallback remains available. No claim of pre-baked optimized assets or production readiness until browser and performance QA.
+
 ## Change workflow
 
 Read this contract, the current manifests and component source before changing any animation. Update this contract and relevant manifests when a preset/state/API changes; verify frame size, transparency, alignment, transitions, reduced motion and playback at real UI sizes. Only after visual QA and explicit acceptance mark a candidate stable or hand off a patch. Link to the authoritative implementation from the consuming prototype and product decision log rather than duplicating technical specifications. Historical prototypes and renders are references, not competing sources of truth.
