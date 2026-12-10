@@ -1,10 +1,12 @@
 # Norm Studio
 
+[Открыть актуальный плейграунд](https://hoseantonio85-art.github.io/norm-mascot/) — V5.2. Главная и `playground.html` открывают актуальную версию; версии выбираются в шапке. На мобильном — одно превью, горизонтальный ряд эмоций, настройки по кнопке. [Сравнение S/M/L](https://hoseantonio85-art.github.io/norm-mascot/emotions-v5.2-compare.html) сохранено. Правила обновлений: [AGENTS.md](AGENTS.md).
+
 **Canonical technical reference:** [Animation contract — identity, sizes, alignment, states and compatibility](ANIMATION_CONTRACT.md). Read it before creating or integrating any new animation.
 
 V1 — экспериментальный покадровый маскот: 144 кадра, 24 FPS, 6 секунд, три оригинальных lossless WebP-атласа.
 
-- `index.html` — лаборатория с масштабами 64/150/400 px, паузой, скоростью, покадровым просмотром и темой.
+- `frame-lab.html` — лаборатория с масштабами 64/150/400 px, паузой, скоростью, покадровым просмотром и темой.
 - `assets/v1/` — оригинальные атласы и компактный манифест.
 
 ## GitHub Pages
@@ -21,7 +23,7 @@ Native Web Component, no dependencies. Run through an HTTP server or Pages.
 ```
 Attributes: `size` (16–400 px), `speed` (0.25–3), `paused` (boolean). Methods: `play()`, `pause()`, `seek(frame)` (0–143). Events: `mascot-ready`, `mascot-error`. The assets resolve relative to the module; for production deploy the module and assets together internally. Uses shared atlas preload, visibility-based playback, and reduced-motion preference. The visual V1 asset is unchanged; only idle is available. The three atlases total about 4.1 MB compressed.
 - [UI Playground](https://hoseantonio85-art.github.io/norm-mascot/playground.html)
-- [Frame Lab](https://hoseantonio85-art.github.io/norm-mascot/)
+- [Frame Lab](https://hoseantonio85-art.github.io/norm-mascot/frame-lab.html)
 
 ## S preset — small UI mascot
 

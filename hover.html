@@ -23,4 +23,4 @@ for(const e of entries){
 }
 document.getElementById('theme').onclick=e=>{const stages=[...document.querySelectorAll('.stage')];const dark=stages[0].classList.toggle('dark');stages.slice(1).forEach(s=>s.classList.toggle('dark',dark));e.target.textContent=dark?'Светлый фон':'Тёмный фон'};
 document.getElementById('all').onclick=()=>controllers.forEach(c=>c.demo?.());
-</script></body></html>
+</script></body><script src="./lib/studio-navigation.js?v=1" defer></script></html>

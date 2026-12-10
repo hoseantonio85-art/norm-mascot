@@ -56,3 +56,7 @@ V4 is the user-accepted visual baseline for the next experiment. Preserve its or
 ## Change workflow
 
 Read this contract, the current manifests and component source before changing any animation. Update this contract and relevant manifests when a preset/state/API changes; verify frame size, transparency, alignment, transitions, reduced motion and playback at real UI sizes. Only after visual QA and explicit acceptance mark a candidate stable or hand off a patch. Link to the authoritative implementation from the consuming prototype and product decision log rather than duplicating technical specifications. Historical prototypes and renders are references, not competing sources of truth.
+
+## Studio navigation and mobile layout (2026-12-10)
+
+See the mandatory [playground UX rules](AGENTS.md#playground-ux--required-for-every-new-version). Pages root and playground point to the newest lab (currently V5.2); all older animation variants remain accessible through the version picker. The mobile UI has one large default preview, a single swipeable emotion row, and secondary settings in a dialog. S/M/L are loaded on demand, with original V5.2 simultaneous comparison retained separately. This is a presentation-only change; no changes to source assets, emotion modules, timing or production integration.

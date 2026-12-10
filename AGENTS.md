@@ -1,3 +1,11 @@
 # Agent instructions
 
 Before creating, editing or integrating a Norm animation, read [ANIMATION_CONTRACT.md](ANIMATION_CONTRACT.md), the actual source manifests and component code. This repository owns the technical specification for the simplified glass-diamond UI mascot. Never reconstruct it from unrelated references or independently redraw size variants. Keep preset cell dimensions, optical calibration, padding and pivot compatible across states. Keep delivered idle backward compatible and experimental states opt-in until accepted. Update the contract and manifests with technical changes; validate before claiming visual acceptance or production readiness. Product decisions are maintained in a separate product decision log; do not copy private content into this public repository.
+
+## Playground UX — required for every new version
+
+- Mobile-first: opening the repository's Pages root or `playground.html` must immediately open the latest lab, not a version catalog or a historical demo. Update both entry points and the shared version list in `lib/studio-navigation.js` in the same commit as each new version.
+- Put the version picker in the compact header; keep all prior version URLs reachable and do not overwrite their animation implementations. The latest lab is not automatically a production-approved animation.
+- On phones, show the live mascot as the first primary content, above auxiliary text and controls; make one large preview visible without vertical scrolling at normal mobile viewport sizes. Keep emotion choices directly below it in a single horizontally swipeable, non-wrapping row with a visible active state. A swipe scrolls the row; a tap chooses an emotion.
+- Move other controls (size S/M/L, automatic sequence, slow transitions, pause, theme, technical notes/links and optional comparison) into a clearly labeled settings button and accessible dialog/sheet. Default to one large preview; lazy-load other presets when selected. Keep desktop usable and preserve comparison via settings where relevant.
+- Before claiming completion, check root/latest navigation and historical links, narrow (320–430 CSS px) and desktop layout, horizontal swipe, settings, emotion switching, reduced motion and unchanged animation geometry/timing. Disclose any browser/device checks not actually performed.
