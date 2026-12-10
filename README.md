@@ -63,3 +63,7 @@ S = 96 px (existing idle S); M = 160 px (new hover size based on V1 idle); L = 2
 ## Emotions V5.2 — selected joy and looping reactions
 
 [Open V5.2](https://hoseantonio85-art.github.io/norm-mascot/emotions-v5.2.html) · [module](lib/norm-emotions-v5.2.js). Mint joy is retained; obsolete blush alternatives removed from V5.2. Magic loops, and a new heart-eye emotion emits repeated radial bursts with fewer/smaller particles below. Original V4 motion and all previous labs remain intact. Candidate for visual review; no chat integration.
+
+## Emotions V5.3 — Sleep
+
+[Open latest playground](https://hoseantonio85-art.github.io/norm-mascot/emotions-v5.3.html) · [compare S/M/L](https://hoseantonio85-art.github.io/norm-mascot/emotions-v5.3-compare.html) · [module](lib/norm-emotions-v5.3.js). Adds closed relaxed eyelids, a gentle light-breathing cycle and rising Z glyphs. Existing V5.2 reactions and all raster assets are retained. Lab-only candidate; browser/visual review pending.
