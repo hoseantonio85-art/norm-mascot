@@ -39,4 +39,25 @@ try{
  },preset);
  const dest=join(root,'assets/reactions/v1',preset);await mkdir(dest,{recursive:true});for(const file of result.files)await writeFile(join(dest,file.file),Buffer.from(file.base64,'base64'));await writeFile(join(dest,'manifest.json'),JSON.stringify(result.manifest)+'\n');console.log(preset, result.manifest.totalBytes,'bytes,',result.manifest.meta.length,'frames, alpha verified');
  }
+
+// Exercise the real compiled assets and controller, independently of the builder page.
+ if(presets.includes('s')){
+  const smoke=await browser.newPage({viewport:{width:390,height:780}}),requests=[];smoke.on('request',req=>requests.push(req.url()));
+  await smoke.goto('http://127.0.0.1:'+server.address().port+'/__bake');
+  await smoke.evaluate(async()=>{
+    const {mountNormReactions}=await import('/lib/norm-reactions.js?v=2');
+    const host=document.createElement('div');host.id='norm';host.style.cssText='position:absolute;left:100px;top:100px;width:53px;height:53px;overflow:visible';document.body.append(host);
+    const c=mountNormReactions(host,{preset:'s',size:53,target:host,activityTarget:document.body,sleepAfterMs:1200,loveDurationMs:650});window.__norm=c;
+    if(!await c.ready)throw Error('Real S reaction controller failed to prepare: '+c.getStatus());c.activity();
+  });
+  const expect=async state=>{await smoke.waitForFunction(s=>document.getElementById('norm').dataset.normState===s,state,{timeout:5000})};
+  await expect('idle');await smoke.mouse.move(125,125);await expect('joy');await smoke.mouse.move(300,300);await expect('idle');
+  await smoke.evaluate(()=>window.__norm.setThinking(true));await expect('thinking');await smoke.evaluate(()=>window.__norm.like());await expect('thinking');await smoke.evaluate(()=>window.__norm.setThinking(false));await expect('love');await expect('idle');await expect('sleep');
+  await smoke.mouse.move(310,310);await expect('idle');
+  await smoke.emulateMedia({reducedMotion:'reduce'});await smoke.evaluate(()=>{window.__norm.setSize(45);window.__norm.setState('smile')});await expect('smile');
+  await smoke.waitForFunction(()=>{const mouth=document.querySelector('[data-part="smile"]');return mouth&&Number(mouth.getAttribute('opacity'))===1},{},{timeout:5000});
+  await smoke.evaluate(()=>window.__norm.destroy());if(requests.some(url=>url.includes('/assets/v1/')))throw Error('Baked S requested full V1 source');
+  console.log('S browser smoke passed: hover, thinking, queued love, sleep, wake, reduced motion, smile, resize and cleanup; no V1 asset request');
+  await smoke.close();
+ }
 }finally{await browser?.close();await new Promise(r=>server.close(r))}
