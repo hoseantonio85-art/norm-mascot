@@ -15,7 +15,7 @@
 <p class="note">Сердца и магия повторяются до смены эмоции. Корпус V4, кадры и размеры неизменны. Пауза и reduced motion отключают летящие частицы. V5.2 — лабораторный кандидат, не production-релиз.</p><div class="links"><a href="./emotions-v5.2-compare.html">Сравнение S/M/L</a><a href="https://github.com/hoseantonio85-art/norm-mascot/blob/main/ANIMATION_CONTRACT.md">Технический контракт ↗</a><a href="https://github.com/hoseantonio85-art/norm-mascot/blob/main/lib/norm-emotions-v5.2.js">Код ↗</a></div></dialog>
 <script src="./lib/studio-navigation.js?v=1" defer></script>
 <script type="module">
-import {mountEmotions} from './lib/norm-emotions-v5.2.js?v=52';
+import {mountEmotions} from './lib/norm-emotions-v5.2.js?v=523';
 const by=id=>document.getElementById(id),status=by('status'),dialog=by('dialog'),buttons=[...document.querySelectorAll('[data-emotion]')],sizeButtons=[...document.querySelectorAll('[data-size]')],names={idle:'Спокойствие','joy-a':'Радость · мята',hearts:'Радость · сердца',magic:'Магия',surprise:'Удивление',concern:'Обеспокоенность'},sequence=Object.keys(names),presets={s:{size:53,label:'S · 96 × 96 · 40 px оптически'},m:{size:100,label:'M · 160 × 160 · кандидат'},l:{size:200,label:'L · 256 × 256'}},controllers=new Map(),pending=new Map();
 let emotion='idle',preset='l',auto=false,slow=false,paused=false,dark=false,timer=0,step=0;
 by('settings').onclick=()=>dialog.showModal();by('close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
