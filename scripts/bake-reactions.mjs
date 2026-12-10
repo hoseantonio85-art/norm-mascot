@@ -46,11 +46,11 @@ try{
   await smoke.goto('http://127.0.0.1:'+server.address().port+'/__bake');
   await smoke.evaluate(async()=>{
     const {mountNormReactions}=await import('/lib/norm-reactions.js?v=2');
-    const host=document.createElement('div');host.id='norm';host.style.cssText='position:absolute;left:100px;top:100px;width:53px;height:53px;overflow:visible';document.body.append(host);
+    document.body.style.cssText='margin:0;min-height:100vh;';const host=document.createElement('div');host.id='norm';host.style.cssText='position:absolute;left:100px;top:100px;width:53px;height:53px;overflow:visible';document.body.append(host);
     const c=mountNormReactions(host,{preset:'s',size:53,target:host,activityTarget:document.body,sleepAfterMs:1200,loveDurationMs:650});window.__norm=c;
     if(!await c.ready)throw Error('Real S reaction controller failed to prepare: '+c.getStatus());c.activity();
   });
-  const expect=async state=>{await smoke.waitForFunction(s=>document.getElementById('norm').dataset.normState===s,state,{timeout:5000})};
+  const expect=async state=>{try{await smoke.waitForFunction(s=>document.getElementById('norm').dataset.normState===s,state,{timeout:5000});console.log('Verified state:',state)}catch(e){throw Error('Expected '+state+', actual '+await smoke.evaluate(()=>window.__norm.getState())+': '+e.message)}};
   await expect('idle');await smoke.mouse.move(125,125);await expect('joy');await smoke.mouse.move(300,300);await expect('idle');
   await smoke.evaluate(()=>window.__norm.setThinking(true));await expect('thinking');await smoke.evaluate(()=>window.__norm.like());await expect('thinking');await smoke.evaluate(()=>window.__norm.setThinking(false));await expect('love');await expect('idle');await expect('sleep');
   await smoke.mouse.move(310,310);await expect('idle');
