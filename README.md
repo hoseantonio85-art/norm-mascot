@@ -1,6 +1,6 @@
 # Norm Studio
 
-[Открыть актуальный плейграунд](https://hoseantonio85-art.github.io/norm-mascot/) — V5.2. Главная и `playground.html` открывают актуальную версию; версии выбираются в шапке. На мобильном — одно превью, горизонтальный ряд эмоций, настройки по кнопке. [Сравнение S/M/L](https://hoseantonio85-art.github.io/norm-mascot/emotions-v5.2-compare.html) сохранено. Правила обновлений: [AGENTS.md](AGENTS.md).
+[Открыть актуальный плейграунд](https://hoseantonio85-art.github.io/norm-mascot/) — V5.3. Главная и `playground.html` открывают актуальную версию; версии выбираются в шапке. На мобильном — одно превью, горизонтальный ряд эмоций, настройки по кнопке. [Сравнение S/M/L](https://hoseantonio85-art.github.io/norm-mascot/emotions-v5.2-compare.html) сохранено. Правила обновлений: [AGENTS.md](AGENTS.md).
 
 **Canonical technical reference:** [Animation contract — identity, sizes, alignment, states and compatibility](ANIMATION_CONTRACT.md). Read it before creating or integrating any new animation.
 
@@ -77,3 +77,8 @@ V5.3 also includes **Smile**: a separate growing white smile arc with neutral ey
 Build pre-baked reaction assets with `node scripts/bake-reactions.mjs s` (Playwright build dependency, see integration guide). The loader prefers a published prepared atlas, then falls back to background reconstruction.
 
 Prepared S atlas published: 217898 WebP bytes plus 62598 bytes registration. Chromium smoke test passed on actual generated S assets. The prototype uses the controller in both source and published chat-ui branches; actual Pages deployment and device QA remain open.
+
+
+## Mage sprite experiment — V5.3
+
+[Маг 3D в актуальном плейграунде](https://hoseantonio85-art.github.io/norm-mascot/emotions-v5.3.html?emotion=mage) · [Покадровая лаборатория](https://hoseantonio85-art.github.io/norm-mascot/mage-preview.html). 144 растровых кадра, 24 FPS, 6 секунд, три RGBA WebP-атласа. Фон только белый. Отдельный opt-in режим, не заменяет существующие эмоции или интеграцию в чат. Исходная детализация ячейки ≈313 px; экспорт 256 px, не нативный мастер 1024. Стыки и визуальная идентичность требуют просмотра пользователем.
