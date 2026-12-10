@@ -1,0 +1,26 @@
+{
+  "id": "mage-v1",
+  "experimental": true,
+  "frameCount": 144,
+  "fps": 24,
+  "duration": 6,
+  "loop": "repeat",
+  "frameSize": 256,
+  "sourceCellApprox": 313,
+  "cols": 6,
+  "rows": 8,
+  "framesPerAtlas": 48,
+  "atlases": [
+    "atlas-00.webp",
+    "atlas-01.webp",
+    "atlas-02.webp"
+  ],
+  "background": "white",
+  "alpha": true,
+  "pivot": [
+    128,
+    128
+  ],
+  "source": "nine generated 4x4 sheets, each pose used once; foreground extraction, face registration, temporal stabilization; no SVG movement",
+  "native1024": false
+}
