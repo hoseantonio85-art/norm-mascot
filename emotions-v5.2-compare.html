@@ -11,7 +11,7 @@
 <p class="note">Мята — выбранное бело-мятное свечение без изменений. Сердца — светящиеся глаза-сердечки и повторяющиеся радиальные всплески из семи частиц, пять сверху и по бокам, две меньшие снизу. Магия — белые четырёхлучевые глаза и повторяющиеся волны взлетающих звёздочек. В ручном режиме сердца и магия остаются активны до смены эмоции; в автосмене каждое состояние длится 6 секунд. Корпус V4, исходные кадры и размеры сохранены. Пауза и reduced motion отключают летящие частицы.</p>
 <footer><div class="links"><a href="https://github.com/hoseantonio85-art/norm-mascot/blob/main/ANIMATION_CONTRACT.md">Технический контракт ↗</a><a href="https://github.com/hoseantonio85-art/norm-mascot/blob/main/lib/norm-emotions-v5.2.js">Код ↗</a></div><p class="note">Только лаборатория. V4, TO-BE и переданный фронтенду компонент не изменены.</p></footer></main>
 <script type="module">
-import {mountEmotions,EXPRESSIONS} from './lib/norm-emotions-v5.2.js?v=52';
+import {mountEmotions,EXPRESSIONS} from './lib/norm-emotions-v5.2.js?v=523';
 import {getSource} from './lib/norm-layered-v4.js?v=4';
 const by=id=>document.getElementById(id),grid=by('grid'),status=by('status'),controllers=[],names={idle:'Спокойствие','joy-a':'Радость · мята',hearts:'Радость · сердца',magic:'Магия',surprise:'Удивление',concern:'Обеспокоенность'},entries=[{p:'s',size:53,label:'96 × 96 · 40 px оптически'},{p:'m',size:100,label:'160 × 160 · кандидат'},{p:'l',size:200,label:'256 × 256 · крупный'}];let emotion='idle',auto=false,slow=false,paused=false,dark=false,timer=0,step=0;
 const sequence=['idle','joy-a','hearts','magic','surprise','concern'];
