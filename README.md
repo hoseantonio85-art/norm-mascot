@@ -53,3 +53,7 @@ S = 96 px (existing idle S); M = 160 px (new hover size based on V1 idle); L = 2
 ## Emotions V5 — independent face transitions (candidate)
 
 [Emotion Lab](https://hoseantonio85-art.github.io/norm-mascot/emotions-v5.html) · [module](lib/norm-emotions-v5.js). V4 is visually accepted as the experimental baseline; V5 reuses its body preparation, pose indices, timing and S/M/L dimensions without modifying V4. Candidate expressions: idle, joy with blush, surprise, concern. One continuously interpolated SVG path per eye; interruption blends from the current expression. Manual selection, automatic sequence, slow transitions, freeze pose and light/dark preview. No added body motion in this experiment. Reduced motion uses static pose and instant changes. Browser playback/visual acceptance remain open. No chat or delivered library changes.
+
+## Emotions V5.1 — glow and Magic
+
+[Open V5.1](https://hoseantonio85-art.github.io/norm-mascot/emotions-v5.1.html) · [module](lib/norm-emotions-v5.1.js). Compare original joy with two enlarged native-glow variants, and a one-shot Magic reaction with four-point star eyes and five rising, fading stars. Manual/automatic preview, S/M/L, slow transitions, light/dark. V4 body assets and V5 remain untouched. Candidate for visual QA; no chat integration.
