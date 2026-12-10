@@ -75,3 +75,5 @@ V5.3 also includes **Smile**: a separate growing white smile arc with neutral ey
 [Integration guide](FRONTEND_REACTIONS.md) · [entry module](lib/norm-reactions.js). Native ESM controller for hover, active thinking, positive feedback and inactivity. Opt-in with background atlas preparation and original idle fallback. Integration candidate, not a production performance sign-off.
 
 Build pre-baked reaction assets with `node scripts/bake-reactions.mjs s` (Playwright build dependency, see integration guide). The loader prefers a published prepared atlas, then falls back to background reconstruction.
+
+Prepared S atlas published: 217898 WebP bytes plus 62598 bytes registration. Chromium smoke test passed on actual generated S assets. The prototype uses the controller in both source and published chat-ui branches; actual Pages deployment and device QA remain open.
