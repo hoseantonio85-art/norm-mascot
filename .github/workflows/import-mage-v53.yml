@@ -1,0 +1,41 @@
+name: Import reviewed Mage sprite assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-mage-v53.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify exact public sprite package
+        run: |
+          python - <<'PY'
+          import urllib.request, hashlib, zipfile, io, pathlib
+          url='https://drive.usercontent.google.com/download?id=1pOf7_H8jf9ehtxCJbcYDKtAYp-Tqrrw4&export=download&confirm=t'
+          req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+          with urllib.request.urlopen(req,timeout=60) as r:
+              data=r.read(4000000)
+          expected='780eb3a7ba17cca61e035d328abf4346411daf0cf3bf9f33a0b6342568295661'
+          if hashlib.sha256(data).hexdigest()!=expected:
+              raise RuntimeError('Sprite archive checksum mismatch')
+          allowed={'assets/mage-v1/atlas-00.webp','assets/mage-v1/atlas-01.webp','assets/mage-v1/atlas-02.webp','assets/mage-v1/poster.png','assets/mage-v1/animation.json','mage-preview.html'}
+          with zipfile.ZipFile(io.BytesIO(data)) as z:
+              if set(z.namelist())!=allowed:
+                  raise RuntimeError('Unexpected archive entries: '+str(z.namelist()))
+              for name in sorted(allowed):
+                  p=pathlib.Path(name)
+                  p.parent.mkdir(parents=True,exist_ok=True)
+                  p.write_bytes(z.read(name))
+          PY
+      - name: Commit only the new sprite assets and preview
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/mage-v1/ mage-preview.html
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Add 144-frame experimental Mage sprite assets"
+          git push origin HEAD:main
