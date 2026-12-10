@@ -1,0 +1,28 @@
+name: Bake frontend reaction atlases
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/bake-reactions.mjs', '.github/workflows/bake-reactions.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/bake-reactions.mjs s
+      - name: Save prepared S assets on dedicated branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c norm-reactions-generated
+          git add assets/reactions/v1/s/
+          git commit -m 'Bake registered Norm S reaction atlas'
+          git push origin HEAD:refs/heads/norm-reactions-generated

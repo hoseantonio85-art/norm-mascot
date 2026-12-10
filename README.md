@@ -73,3 +73,5 @@ V5.3 also includes **Smile**: a separate growing white smile arc with neutral ey
 ## Frontend reactions v1.0
 
 [Integration guide](FRONTEND_REACTIONS.md) · [entry module](lib/norm-reactions.js). Native ESM controller for hover, active thinking, positive feedback and inactivity. Opt-in with background atlas preparation and original idle fallback. Integration candidate, not a production performance sign-off.
+
+Build pre-baked reaction assets with `node scripts/bake-reactions.mjs s` (Playwright build dependency, see integration guide). The loader prefers a published prepared atlas, then falls back to background reconstruction.

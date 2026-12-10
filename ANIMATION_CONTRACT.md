@@ -67,7 +67,7 @@ Add `smile` as a separate persistent expression using the neutral eye pose and a
 
 ## Frontend reaction controller v1.0 (2026-12-10, integration candidate)
 
-[Integration contract](FRONTEND_REACTIONS.md) / [entry module](lib/norm-reactions.js). Reuse V5.3 expressions and V4 frames with a background worker; legacy idle remains backward compatible. Automatic states: idle, mouse hover mint joy, active thinking Magic, positive like Hearts for two cycles (4.7 s), sleep after 30 s inactivity. Thinking > love > sleep > hover > idle. Existing experimental lab URLs stay unchanged. Initial preparation uses full V1 atlas and CORS-safe worker; lightweight S idle fallback remains available. No claim of pre-baked optimized assets or production readiness until browser and performance QA.
+[Integration contract](FRONTEND_REACTIONS.md) / [entry module](lib/norm-reactions.js). Reuse V5.3 expressions and V4 frames with a background worker; legacy idle remains backward compatible. Automatic states: idle, mouse hover mint joy, active thinking Magic, positive like Hearts for two cycles (4.7 s), sleep after 30 s inactivity. Thinking > love > sleep > hover > idle. Existing experimental lab URLs stay unchanged. Initial preparation uses full V1 atlas and CORS-safe worker; lightweight S idle fallback remains available. The runtime prefers pre-baked registered assets if available, with a reproducible build script and an opt-in GitHub Actions build for S. The worker is fallback only. No claim of generated/published assets or production readiness until output and browser/performance QA are verified.
 
 ## Change workflow
 
