@@ -82,3 +82,8 @@ Prepared S atlas published: 217898 WebP bytes plus 62598 bytes registration. Chr
 ## Mage sprite experiment — V5.3
 
 [Маг 3D в актуальном плейграунде](https://hoseantonio85-art.github.io/norm-mascot/emotions-v5.3.html?emotion=mage) · [Покадровая лаборатория](https://hoseantonio85-art.github.io/norm-mascot/mage-preview.html). 144 растровых кадра, 24 FPS, 6 секунд, три RGBA WebP-атласа. Фон только белый. Отдельный opt-in режим, не заменяет существующие эмоции или интеграцию в чат. Исходная детализация ячейки ≈313 px; экспорт 256 px, не нативный мастер 1024. Стыки и визуальная идентичность требуют просмотра пользователем.
+
+
+## Character Animation v0.8 — separate large robot experiment
+
+[Open Santa transformation](https://hoseantonio85-art.github.io/norm-mascot/character-v0.8.html). A separate opt-in illustration track, not a new version of the simplified V5.3 UI mascot. The root and current UI lab remain V5.3; Character is available in the version picker. Four modular states: Robot Idle (4 s, 24 FPS), Robot to Wrap (25 frames, 30 FPS), Wrap to Santa (31 frames, 30 FPS), Santa Idle (looping). 512 px WebP sprites with alpha; the source atlas bytes and playback timing are preserved. Large WebP files are stored in binary parts and joined in memory before decoding. No external dependencies. Source detail is lower than the upscaled 1024 px master. Visual approval of the third module is pending; no chat integration.
